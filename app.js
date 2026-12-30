@@ -1,4 +1,4 @@
-﻿const repositories = [
+const repositories = [
   "academyflow-hub",
   "ai-pms",
   "aipms",
@@ -65,7 +65,7 @@ if (motion.matches) {
 
 const projects = [
   {
-    title:'AI Project Manager', repo:'college-project-manager', type:'Final-year project · IHRD Chelakkara · 2026',
+    title:'AI Project Manager', repo:'college-project-manager', url:'https://college-project-manager-nu.vercel.app', type:'Final-year project · IHRD Chelakkara · 2026',
     description:'I built a platform that checks proposals for similar ideas, tracks team progress and generates project-specific viva questions.',
     theme:'campus',
     art:`<div class="window"><div class="bar">● ● ● <b>Project workspace</b></div><div class="dashboard"><small>STUDENT DASHBOARD</small><strong>My project</strong><div class="progress"><i></i><b>Checkpoint progress<br>3 of 4 complete</b></div><div class="line">✓ &nbsp; Proposal approved</div><div class="line">✓ &nbsp; Code review</div><div class="line">○ &nbsp; Final presentation</div></div></div><b class="float">✦ &nbsp; AI viva ↗</b>`
@@ -101,45 +101,28 @@ const projects = [
     art:`<div class="balance"><b>LendWise</b><small>OUTSTANDING BALANCE</small><strong>₹24,500</strong><svg viewBox="0 0 300 90"><path d="M0 75L35 56 64 61 95 40 120 54 165 18 190 34 216 29 240 36 294 4" stroke="#bdff88" stroke-width="4" fill="none"/></svg></div><b class="float">✓ &nbsp; Payment received</b>`
   }
 ];
-const list = document.querySelector('.project-list');
-const showcase = document.querySelector('.showcase');
-const narrow = matchMedia('(max-width: 760px)');
-let active = 0;
-projects.forEach(({title,description,type,repo,url},i) => {
+﻿const stack = document.querySelector('.projects');
+projects.forEach(({title,description,type,repo,url,theme,art},i) => {
   const row = document.createElement('article');
-  row.innerHTML = `<h3><button aria-controls="info-${i}"><small>0${i+1}</small>${title}</button></h3>
-    <div class="info" id="info-${i}"><small>${type}</small><p>${description}</p>
+  row.style.setProperty('--index',i);
+  row.id = 'project-'+(i+1);
+  row.innerHTML = `<div class="info"><small>0${i+1} / 06 &nbsp; · &nbsp; ${type}</small><h3>${title}</h3>
+    <p>${description}</p>
     ${i===0 ? '<button class="case-link">Case study ↗</button>' : ""}<a href="https://github.com/AvinashPanjal/${repo}">Source code ↗</a>
-    ${url ? `<a href="${url}">Live site ↗</a>` : ''}</div>`;
-  list.append(row);
-  row.querySelector('button').onclick = () => {
-    if (active === i) {
-      const opening = row.querySelector(".info").hidden;
-      row.querySelector(".info").hidden = !opening;
-      row.querySelector("button").setAttribute("aria-expanded",opening);
-      showcase.hidden = narrow.matches && !opening;
-      return;
-    }
-    selectProject(i);
-    if (narrow.matches) row.scrollIntoView({block:'start'});
-  };
+    ${url ? `<a href="${url}">Live site ↗</a>` : ''}</div>
+    <div class="showcase ${theme}">
+    <div class="scene" aria-hidden="true">${art}</div>
+    ${url ? `<img class="screen" src="assets/${theme}.jpg" alt="${title} opening screen" loading="lazy"><button class="preview">Show illustration</button>` : '<small class="concept">Illustration</small>'}
+    </div>`;
+  stack.append(row);
+  if (url) {
+    const preview = row.querySelector('.preview');
+    preview.onclick = () => {
+      const hidden = row.querySelector('.screen').toggleAttribute('hidden');
+      preview.textContent = hidden ? 'Show screenshot' : 'Show illustration';
+    };
+  }
 });
-function selectProject(index) {
-  active = index;
-  showcase.hidden = false;
-  [...list.children].forEach((row,i) => {
-    const selected = index === i;
-    row.querySelector('button').setAttribute('aria-expanded', selected);
-    row.querySelector('.info').hidden = !selected;
-  });
-  const project = projects[index];
-  if (narrow.matches) list.children[index].append(showcase);
-  else list.after(showcase);
-  showcase.className = 'showcase '+project.theme;
-  showcase.innerHTML = '<div class="scene">'+project.art+'</div>';
-}
-narrow.addEventListener('change', () => selectProject(active));
-selectProject(0);
 
 if (motion.matches) {
   const reveal = new IntersectionObserver(entries => {
@@ -152,9 +135,9 @@ if (motion.matches) {
       reveal.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('.heading,.projects,#about > *,footer h2').forEach(el => reveal.observe(el));
+  document.querySelectorAll('.heading,.projects article,#about > *,footer h2').forEach(el => reveal.observe(el));
 }
-const study = document.querySelector('dialog');
+const study = document.querySelector('dialog[aria-labelledby]');
 document.querySelector('.case-link').onclick = () => {
   study.showModal();
   study.scrollTop = 0;
@@ -164,7 +147,3 @@ study.addEventListener('click', event => {
   const box = study.getBoundingClientRect();
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) study.close();
 });
-
-
-
-

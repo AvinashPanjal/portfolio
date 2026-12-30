@@ -1,4 +1,4 @@
-﻿const progress = document.querySelector('.read-progress');
+const progress = document.querySelector('.read-progress');
 function trackScroll() {
   const distance = document.documentElement.scrollHeight - innerHeight;
   progress.style.scale = Math.min(1, Math.max(0, scrollY / Math.max(distance,1))) + ' 1';
@@ -24,11 +24,13 @@ pointerEffect(headline, (x,y) => {
 
 }, () => lens.setAttribute('cx',-200));
 pointerEffect(cta,(x,y) => cta.style.translate = x*15+'px '+y*12+'px',()=>cta.style.translate='');
-function tilt(x,y) {
-  showcase.style.setProperty('--rx',-y*18+'deg');
-  showcase.style.setProperty('--ry',x*21+'deg');
+for (const showcase of document.querySelectorAll('.showcase')) {
+  function tilt(x,y) {
+    showcase.style.setProperty('--rx',-y*18+'deg');
+    showcase.style.setProperty('--ry',x*21+'deg');
+  }
+  pointerEffect(showcase, tilt, () => tilt(0,0));
 }
-pointerEffect(showcase, tilt, () => tilt(0,0));
 
 const search = archive.querySelector('input');
 search.addEventListener('input', () => {

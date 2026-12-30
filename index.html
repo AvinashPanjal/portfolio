@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 <script src="effects.js" defer></script>
+<link rel="stylesheet" href="studio.css">
+<script src="activity.js" defer></script>
+<script src="studio.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -18,12 +21,17 @@
 <symbol id="star" viewBox="0 0 60 60"><path d="M30 0v60M0 30h60M15 4l30 52M4 15l52 30M45 4 15 56M56 15 4 45" stroke="currentColor" stroke-width="6.5"/></symbol>
 </defs></svg>
 <div class="read-progress" aria-hidden="true"></div>
+<aside class="dock" aria-label="Quick navigation" inert>
+<a href="#top" aria-label="Back to top"><img src="assets/avinash.png" alt=""></a>
+<a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+<button class="dev-open" aria-label="Developer mode">&lt;/&gt;</button><button class="theme" aria-label="Toggle dark mode">◐</button>
+</aside>
 <main>
 <section class="hero" id="top">
 <header>
 <a class="brand" href="#top"><img src="assets/mark.svg" alt="">Avinash Suresh Babu</a>
 <nav><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="https://github.com/AvinashPanjal">GitHub <svg><use href="#out"/></svg></a></nav>
-<a class="button" href="#contact">Let’s talk <svg><use href="#out"/></svg></a>
+<div class="actions"><button class="dev-open" aria-label="Developer mode">&lt;/&gt; <b>Dev mode</b></button><button class="theme" aria-label="Toggle dark mode">◐</button><a class="button" href="#contact">Let’s talk <svg><use href="#out"/></svg></a></div>
 </header>
 <h1 aria-label="Avinash"><svg viewBox="0 0 1200 370" aria-hidden="true"><defs><radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="-200" cy="0" r="86"><stop offset=".96" stop-color="#fa501e"/><stop offset="1" stop-color="#161615"/></radialGradient></defs><text id="wordmark" fill="url(#spot)" x="0" y="360" textLength="1200" lengthAdjust="spacingAndGlyphs">AVINASH</text></svg></h1>
 <svg class="portrait" viewBox="0 0 1157 1359" role="img" aria-label="Portrait of Avinash Suresh Babu">
@@ -37,6 +45,7 @@
 </defs>
 <path class="sleeve" fill="#171717" d="M22 980Q-45 1085 -70 1359H30ZM1100 1000Q1178 1110 1215 1359H1050Z"/><image href="assets/avinash.png" width="1157" height="1359" mask="url(#cut)"/>
 </svg>
+<button class="color-trigger" aria-label="Toggle portrait color" aria-pressed="false"></button>
 <div class="intro"><svg class="star"><use href="#star"/></svg><h2>Full-stack developer</h2><p>I build web apps for everyday life, from catching a bus to finding your next favorite song.</p></div>
 <div class="note">Hey, that’s me!
 <svg viewBox="0 0 160 84" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M150 4C146 74 64 45 94 24C120 8 127 79 9 60m20-14L6 59l20 19"/></svg></div>
@@ -45,10 +54,13 @@
 <div class="ribbon" aria-hidden="true"><div>REACT ✳ PYTHON ✳ TYPESCRIPT ✳ DJANGO ✳ APPLIED AI ✳ FASTAPI ✳ JAVASCRIPT ✳ SQL ✳ REACT ✳ PYTHON ✳ TYPESCRIPT ✳ DJANGO ✳ APPLIED AI ✳ FASTAPI ✳</div></div>
 <section id="work" class="block">
 <div class="heading"><h2>Selected work<span>.</span></h2><a href="#archive">All repositories ↓</a></div>
-<div class="projects">
-<div class="project-list"></div>
-<div class="showcase" aria-hidden="true"></div>
-</div>
+<div class="projects"></div>
+<section id="activity">
+<a href="https://github.com/AvinashPanjal">GitHub activity ↗</a>
+<h3></h3>
+<div class="heatmap" role="group" aria-label="Contribution calendar. Use arrow keys to move between days."></div>
+<div class="legend"><output></output><small></small></div>
+</section>
 <details id="archive"><summary>All public repositories <sup></sup></summary><input type="search" aria-label="Search public repositories" placeholder="Find a repository…" autocomplete="off"><p role="status"></p><div></div></details>
 </section>
 <section id="about" class="block">
@@ -58,6 +70,14 @@
 <p>My final-year project began with a question. How can a teacher spot two students proposing the same idea in different words? I used sentence embeddings to compare abstracts, then built a review workflow around the results.</p>
 <p>I work with React, TypeScript and Python. Outside of code, I’ve edited my college magazine and designed posters for campus events.</p>
 <a href="Avinash-Resume.pdf" download>Résumé PDF ↓</a> &nbsp; &nbsp; <a href="https://github.com/AvinashPanjal">GitHub ↗</a></div></section>
+<section class="path block" id="journey">
+<h2>My journey<span>.</span></h2>
+<div>
+<details open><summary>Campus life</summary><p>At IHRD Chelakkara, I edited the college magazine and designed posters. Those projects taught me how much a typeface or a little more space can change what people notice first.</p></details>
+<details><summary>Final year</summary><p>I brought React, Django and sentence embeddings together in my AI project management system. The most interesting part was deciding when two proposals were similar enough to need a second look.</p><button class="read-study">Explore the case study ↗</button></details>
+<details><summary>2026 graduation</summary><p>I completed my B.Sc. in Computer Science at IHRD College of Applied Science, Chelakkara, affiliated with the University of Calicut.</p><a href="Avinash-Resume.pdf" download>Download résumé ↓</a></details>
+<details><summary>Now</summary><p>I’m exploring applied AI, Python APIs and Bluetooth navigation. One experiment looks at sending turn-by-turn directions from an iPhone to a Bajaj Freedom 125 instrument cluster.</p></details>
+</div></section>
 <section id="skills" class="block">
 <div class="toolbox"><h2>My toolkit.</h2>
 <p>Choose a discipline to see what I use.</p>
@@ -91,6 +111,21 @@
 <p>React, TypeScript and Chakra UI power the interface. Django REST Framework handles group assignments, submissions and evaluations with role-based access and JWT authentication.</p>
 <a href="https://github.com/AvinashPanjal/college-project-manager">Explore the frontend on GitHub ↗</a>
 </dialog>
-<footer id="contact" class="block"><svg class="star"><use href="#star"/></svg><h2>Let’s talk.</h2><a href="mailto:avinashpanjal5@gmail.com">avinashpanjal5@gmail.com ↗</a><button class="copy" aria-live="polite">Copy email</button><div><small>© Avinash Suresh Babu</small><a href="#top">Back to top ↑</a></div></footer>
+<footer id="contact" class="block"><svg class="star"><use href="#star"/></svg><h2>Let’s talk.</h2><a href="mailto:avinashpanjal5@gmail.com">avinashpanjal5@gmail.com ↗</a><section class="card-wrap">
+<button class="identity" aria-label="Flip digital business card" aria-pressed="false">
+<span class="front"><img src="assets/mark.svg" alt=""><strong>Avinash<br>Suresh Babu</strong><small>FULL-STACK DEVELOPER</small><em>Kerala, India</em></span>
+<span class="back"><strong>Let’s connect.</strong>avinashpanjal5@gmail.com<br>github.com/AvinashPanjal</span>
+</button>
+<small>Drag to rotate · Tap to flip</small>
+</section>
+<button class="copy" aria-live="polite">Copy email</button><div><small>© Avinash Suresh Babu</small><a href="#top">Back to top ↑</a></div></footer>
 </main>
+<dialog id="studio" aria-label="Developer mode">
+<div class="studio-bar"><b>AVINASH / DEV MODE</b><button class="exit">Exit ×</button></div>
+<div class="workspace">
+<div class="console"><div id="log" role="log"></div>
+<form><label for="command">avi ~ $</label><input id="command" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Type help" maxlength="80"><button aria-label="Run command">↵</button></form></div>
+<div class="inspector"><div class="shortcuts"></div><div id="panel"></div></div>
+</div>
+</dialog>
 </body></html>

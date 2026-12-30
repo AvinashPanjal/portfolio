@@ -65,7 +65,7 @@ if (motion.matches) {
 
 const projects = [
   {
-    title:'AI Project Manager', repo:'college-project-manager', url:'https://college-project-manager-nu.vercel.app', type:'Final-year project · IHRD Chelakkara · 2026',
+    title:'AI Project Manager', repo:'collage-project', url:'https://collage-project-sigma.vercel.app/', type:'Final-year project · IHRD Chelakkara · 2026',
     description:'I built a platform that checks proposals for similar ideas, tracks team progress and generates project-specific viva questions.',
     theme:'campus',
     art:`<div class="window"><div class="bar">● ● ● <b>Project workspace</b></div><div class="dashboard"><small>STUDENT DASHBOARD</small><strong>My project</strong><div class="progress"><i></i><b>Checkpoint progress<br>3 of 4 complete</b></div><div class="line">✓ &nbsp; Proposal approved</div><div class="line">✓ &nbsp; Code review</div><div class="line">○ &nbsp; Final presentation</div></div></div><b class="float">✦ &nbsp; AI viva ↗</b>`

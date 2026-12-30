@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ed">
+<title>Avinash Suresh Babu — Full-stack Developer</title>
+<meta name="description" content="Explore Avinash Suresh Babu’s software projects, from local bus timetables in Kerala to music streaming and creative workflows.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="star" viewBox="0 0 60 60"><path d="M30 0v60M0 30h60M15 4l30 52M4 15l52 30M45 4 15 56M56 15 4 45" stroke="currentColor" stroke-width="6.5"/></symbol>
+</defs></svg>
+<main>
+<section class="hero" id="top">
+<header>
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="">Avinash Suresh Babu</a>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/AvinashPanjal">GitHub <svg><use href="#out"/></svg></a></nav>
+<a class="button" href="#contact">Let’s talk <svg><use href="#out"/></svg></a>
+</header>
+<h1 aria-label="Avinash"><svg viewBox="0 0 1200 370" aria-hidden="true"><text x="0" y="360" textLength="1200" lengthAdjust="spacingAndGlyphs">AVINASH</text></svg></h1>
+<svg class="portrait" viewBox="0 0 1157 1359" role="img" aria-label="Portrait of Avinash Suresh Babu">
+<defs>
+<filter id="matte" color-interpolation-filters="sRGB">
+<feColorMatrix type="saturate" values="0"/>
+<feComponentTransfer><feFuncR type="linear" slope="-3.8" intercept="3.37"/><feFuncG type="linear" slope="-3.8" intercept="3.37"/><feFuncB type="linear" slope="-3.8" intercept="3.37"/></feComponentTransfer>
+</filter>
+<mask id="cut"><image href="assets/avinash.png" width="1157" height="1359" filter="url(#matte)"/>
+<path fill="white" d="M429 445Q309 310 455 226T774 222Q868 255 778 469L804 505 786 550 744 610 717 700 715 766 759 825 950 925 1055 1020 1127 1359H0V1060L66 960 400 828 450 740 454 651 418 550 399 474Z"/></mask>
+</defs>
+<path class="sleeve" fill="#171717" d="M22 980Q-45 1085 -70 1359H30ZM1100 1000Q1178 1110 1215 1359H1050Z"/><image href="assets/avinash.png" width="1157" height="1359" mask="url(#cut)"/>
+</svg>
+<div class="intro"><svg class="star"><use href="#star"/></svg><h2>Full-stack developer</h2><p>I build web apps for everyday life, from catching a bus to finding your next favorite song.</p></div>
+<div class="note">Hey, that’s me!
+<svg viewBox="0 0 160 84" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M150 4C146 74 64 45 94 24C120 8 127 79 9 60m20-14L6 59l20 19"/></svg></div>
+<a class="scroll" href="#work" aria-label="Scroll to explore"><svg viewBox="0 0 120 120"><defs><path id="circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circle" textLength="288">SCROLL TO EXPLORE • SCROLL TO EXPLORE • </textPath></text></svg><svg viewBox="0 0 40 40"><path d="M20 2v35M5 22l15 15 15-15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+</section>
+<section id="work" class="block">
+<div class="heading"><h2>Selected work<span>.</span></h2><a href="#archive">All repositories ↓</a></div>
+<div class="projects">
+<div class="project-list"></div>
+<div class="showcase" aria-hidden="true"></div>
+</div>
+<details id="archive"><summary>All public repositories <sup></sup></summary><div></div></details>
+</section>
+<section id="about" class="block">
+<div><h2>About me<span>.</span></h2>
+<div class="degree"><small>EDUCATION &nbsp; / &nbsp; CLASS OF 2026</small><strong>B.Sc. Computer Science</strong>IHRD College of Applied Science, Chelakkara<br>University of Calicut</div></div>
+<div><p>I’m Avinash Suresh Babu, a full-stack developer from Panjal in Thrissur, Kerala.</p>
+<p>My final-year project began with a question. How can a teacher spot two students proposing the same idea in different words? I used sentence embeddings to compare abstracts, then built a review workflow around the results.</p>
+<p>I work with React, TypeScript and Python. Outside of code, I’ve edited my college magazine and designed posters for campus events.</p>
+<a href="Avinash-Resume.pdf" download>Résumé PDF ↓</a> &nbsp; &nbsp; <a href="https://github.com/AvinashPanjal">GitHub ↗</a></div></section>
+<dialog aria-labelledby="case-title">
+<button class="close" aria-label="Close case study">×</button><small>FINAL-YEAR PROJECT &nbsp; / &nbsp; 2026</small>
+<h2 id="case-title">AI-Based College Project Management System</h2>
+<p>My final-year project at IHRD Chelakkara brings students, faculty guides and administrators into one workspace. Administrators assign guides, students submit ideas and teachers make the approval decision.</p>
+<h3>How similar is too similar?</h3>
+<p>Two abstracts can describe the same project without sharing many keywords. I used SBERT to compare their meaning. In my design, scores below 0.60 pass the similarity check. Scores from 0.60 to 0.85 go to Gemini for a second review. Higher scores block the duplicate submission.</p>
+<h3>From proposal to viva</h3>
+<p>Students log progress and ask a mentor for guidance based on their own work. Teachers can start a viva with questions tailored to that project and review the answers alongside progress reports.</p>
+<h3>Under the hood</h3>
+<p>React, TypeScript and Chakra UI power the interface. Django REST Framework handles group assignments, submissions and evaluations with role-based access and JWT authentication.</p>
+<a href="https://github.com/AvinashPanjal/college-project-manager">Explore the frontend on GitHub ↗</a>
+</dialog>
+<footer id="contact" class="block"><svg class="star"><use href="#star"/></svg><h2>Let’s talk.</h2><a href="mailto:avinashpanjal5@gmail.com">avinashpanjal5@gmail.com ↗</a><div><small>© Avinash Suresh Babu</small><a href="#top">Back to top ↑</a></div></footer>
+</main>
+</body></html>
+
+
+

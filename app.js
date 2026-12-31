@@ -60,7 +60,7 @@ if (motion.matches) {
   }
   const loaded = document.readyState === "complete" ? Promise.resolve() :
     new Promise(resolve => window.addEventListener("load", resolve, {once:true}));
-  Promise.all([loaded, document.fonts.ready]).then(() => requestAnimationFrame(lift));
+  Promise.all([loaded, document.fonts.ready, new Promise(done=>setTimeout(done,850))]).then(() => requestAnimationFrame(lift));
 }
 
 const projects = [

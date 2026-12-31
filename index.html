@@ -14,8 +14,13 @@
 <link rel="stylesheet" href="studio.css">
 <script src="activity.js" defer></script>
 <script src="studio.js" defer></script>
+<link rel="stylesheet" href="experience.css">
+<script defer src="experience.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="language.js"></script>
 </head>
 <body>
+<div class="curtain" aria-hidden="true"><b>A<i>vinash</i> S<i>uresh</i> B<i>abu</i></b></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
 <symbol id="star" viewBox="0 0 60 60"><path d="M30 0v60M0 30h60M15 4l30 52M4 15l52 30M45 4 15 56M56 15 4 45" stroke="currentColor" stroke-width="6.5"/></symbol>
@@ -31,7 +36,7 @@
 <header>
 <a class="brand" href="#top"><img src="assets/mark.svg" alt="">Avinash Suresh Babu</a>
 <nav><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="https://github.com/AvinashPanjal">GitHub <svg><use href="#out"/></svg></a></nav>
-<div class="actions"><button class="dev-open" aria-label="Developer mode">&lt;/&gt; <b>Dev mode</b></button><button class="theme" aria-label="Toggle dark mode">◐</button><a class="button" href="#contact">Let’s talk <svg><use href="#out"/></svg></a></div>
+<div class="actions"><button data-open="menu" class="more" aria-label="Open portfolio menu">☰</button><button class="dev-open" aria-label="Developer mode">&lt;/&gt; <b>Dev mode</b></button><button class="theme" aria-label="Toggle dark mode">◐</button><a class="button" href="#contact">Let’s talk <svg><use href="#out"/></svg></a></div>
 </header>
 <h1 aria-label="Avinash"><svg viewBox="0 0 1200 370" aria-hidden="true"><defs><radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="-200" cy="0" r="86"><stop offset=".96" stop-color="#fa501e"/><stop offset="1" stop-color="#161615"/></radialGradient></defs><text id="wordmark" fill="url(#spot)" x="0" y="360" textLength="1200" lengthAdjust="spacingAndGlyphs">AVINASH</text></svg></h1>
 <svg class="portrait" viewBox="0 0 1157 1359" role="img" aria-label="Portrait of Avinash Suresh Babu">
@@ -51,9 +56,11 @@
 <svg viewBox="0 0 160 84" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M150 4C146 74 64 45 94 24C120 8 127 79 9 60m20-14L6 59l20 19"/></svg></div>
 <a class="scroll" href="#work" aria-label="Scroll to explore"><svg viewBox="0 0 120 120"><defs><path id="circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circle" textLength="288">SCROLL TO EXPLORE • SCROLL TO EXPLORE • </textPath></text></svg><svg viewBox="0 0 40 40"><path d="M20 2v35M5 22l15 15 15-15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
 </section>
+<section class="utility"><button data-open="assistant">✳ Ask Avinash</button><button id="tour-start">5-minute tour ↗</button><button class="language">മലയാളം</button><button data-open="desk">My desk ↗</button><button data-open="menu">More +</button></section>
 <div class="ribbon" aria-hidden="true"><div>REACT ✳ PYTHON ✳ TYPESCRIPT ✳ DJANGO ✳ APPLIED AI ✳ FASTAPI ✳ JAVASCRIPT ✳ SQL ✳ REACT ✳ PYTHON ✳ TYPESCRIPT ✳ DJANGO ✳ APPLIED AI ✳ FASTAPI ✳</div></div>
 <section id="work" class="block">
 <div class="heading"><h2>Selected work<span>.</span></h2><a href="#archive">All repositories ↓</a></div>
+<div class="categories" role="group" aria-label="Project filters"></div>
 <div class="projects"></div>
 <section id="activity">
 <a href="https://github.com/AvinashPanjal">GitHub activity ↗</a>
@@ -63,13 +70,26 @@
 </section>
 <details id="archive"><summary>All public repositories <sup></sup></summary><input type="search" aria-label="Search public repositories" placeholder="Find a repository…" autocomplete="off"><p role="status"></p><div></div></details>
 </section>
+<section class="badge-section block" id="pass">
+<div><small class="label">THRISSUR &nbsp; / &nbsp; KERALA</small>
+<h2>Behind<br>the code<span>.</span></h2>
+<p>From campus projects to a bus guide for my hometown, I build around places I know.</p>
+<button data-open="map">Explore my corner of Kerala ↗</button></div>
+<div class="hanger">
+<button class="badge" aria-label="Drag to swing or tap to flip" aria-pressed="false">
+<span class="strap"></span>
+<span class="plastic">
+<span class="face"><b>DEVELOPER &nbsp; / &nbsp; 2026</b><img src="assets/avinash.png" alt=""><strong>Avinash<br>Suresh Babu</strong><small>B.Sc. Computer Science</small><i></i></span>
+<span class="reverse"><img src="assets/portfolio-qr.svg" alt="QR code for this portfolio"><b>SCAN TO VISIT</b><small>github.com/AvinashPanjal</small></span>
+</span></button><small>Drag to swing · Tap to flip</small></div></section>
 <section id="about" class="block">
 <div><h2>About me<span>.</span></h2>
+<svg class="sig" viewBox="0 0 240 90" role="img" aria-label="Avinash"><path d="M9 71Q38 24 70 10Q46 65 57 74M14 53L85 41M75 36Q64 93 98 34Q78 87 119 33Q100 80 136 41Q145 29 131 56Q140 75 161 37Q153 29 141 55Q139 74 164 39Q148 78 185 34Q198 28 184 38Q173 43 179 52Q186 69 166 62L193 45L213 7L188 64Q214 29 215 43Q205 64 232 48M50 81Q130 67 222 69M105 21L108 18"/></svg>
 <div class="degree"><small>EDUCATION &nbsp; / &nbsp; CLASS OF 2026</small><strong>B.Sc. Computer Science</strong>IHRD College of Applied Science, Chelakkara<br>University of Calicut</div></div>
 <div><p>I’m Avinash Suresh Babu, a full-stack developer from Panjal in Thrissur, Kerala.</p>
 <p>My final-year project began with a question. How can a teacher spot two students proposing the same idea in different words? I used sentence embeddings to compare abstracts, then built a review workflow around the results.</p>
 <p>I work with React, TypeScript and Python. Outside of code, I’ve edited my college magazine and designed posters for campus events.</p>
-<a href="Avinash-Resume.pdf" download>Résumé PDF ↓</a> &nbsp; &nbsp; <a href="https://github.com/AvinashPanjal">GitHub ↗</a></div></section>
+<button data-open="resume" class="under">View résumé ↗</button> &nbsp; <a href="Avinash-Resume.pdf" download>PDF ↓</a> &nbsp; &nbsp; <a href="https://github.com/AvinashPanjal">GitHub ↗</a></div></section>
 <section class="path block" id="journey">
 <h2>My journey<span>.</span></h2>
 <div>
@@ -78,6 +98,13 @@
 <details><summary>2026 graduation</summary><p>I completed my B.Sc. in Computer Science at IHRD College of Applied Science, Chelakkara, affiliated with the University of Calicut.</p><a href="Avinash-Resume.pdf" download>Download résumé ↓</a></details>
 <details><summary>Now</summary><p>I’m exploring applied AI, Python APIs and Bluetooth navigation. One experiment looks at sending turn-by-turn directions from an iPhone to a Bajaj Freedom 125 instrument cluster.</p></details>
 </div></section>
+<section class="journal block" id="writing">
+<h2>Field notes<span>.</span></h2>
+<details><summary>01 &nbsp; When two proposals sound different</summary><p>“Track the college bus” and “Show students where their shuttle is” share few words. A keyword search could miss the overlap. In my college project, I compared sentence embeddings instead. A score in the middle band sends the pair for another review, where the proposed users and features matter as much as the topic.</p><button class="read-more">Try the thresholds ↗</button></details>
+<details><summary>02 &nbsp; Why the bus stop order matters</summary><p>A bus can serve both towns in a search and still be going the wrong way. The timetable compares each stop’s position along the route. If the destination comes first, the trip is excluded. I also separated a popular destination from a confirmed departure, so a shortcut doesn’t promise a bus.</p><a href="https://thiruvillamala.vercel.app/">Visit the guide ↗</a></details>
+<details><summary>03 &nbsp; Drawing a shape with 3,600 dots</summary><p>The toolkit below is a grid of 100 by 36 points. Each point has a position in four different shapes. Changing a skill moves each point to its next position over 750 milliseconds. During a second click, the new transition starts from the current frame, which keeps the movement continuous.</p><a href="#skills">Try the toolkit ↓</a></details>
+<details><summary>Education &amp; achievements</summary><p>I completed my B.Sc. in Computer Science in 2026 at IHRD Chelakkara. I also edited the college magazine and designed posters for campus events.</p><button data-open="resume">View résumé ↗</button></details>
+</section>
 <section id="skills" class="block">
 <div class="toolbox"><h2>My toolkit.</h2>
 <p>Choose a discipline to see what I use.</p>
@@ -107,10 +134,11 @@
 </div>
 <h3>From proposal to viva</h3>
 <p>Students log progress and ask a mentor for guidance based on their own work. Teachers can start a viva with questions tailored to that project and review the answers alongside progress reports.</p>
-<h3>Under the hood</h3>
+<h3>Under the hood</h3><div class="flow"></div><p class="flow-copy" aria-live="polite"></p>
 <p>React, TypeScript and Chakra UI power the interface. Django REST Framework handles group assignments, submissions and evaluations with role-based access and JWT authentication.</p>
 <a href="https://github.com/AvinashPanjal/collage-project">Explore the project on GitHub ↗</a>
 </dialog>
+<section class="hire block" id="hire"><h2>Hire me<span>.</span></h2><div><p>Building a web app, Python API or AI tool? Tell me about the problem you’re solving.</p><button class="pill" data-open="message">Start a conversation ↗</button><a href="assets/Avinash.vcf" download>Save contact ↓</a><a class="linkedin" href="https://www.linkedin.com/in/avinash-suresh-babu/">LinkedIn ↗</a><button class="availability" data-open="message">Ask about availability</button></div></section>
 <footer id="contact" class="block"><svg class="star"><use href="#star"/></svg><h2>Let’s talk.</h2><a href="mailto:avinashpanjal5@gmail.com">avinashpanjal5@gmail.com ↗</a><section class="card-wrap">
 <button class="identity" aria-label="Flip digital business card" aria-pressed="false">
 <span class="front"><img src="assets/mark.svg" alt=""><strong>Avinash<br>Suresh Babu</strong><small>FULL-STACK DEVELOPER</small><em>Kerala, India</em></span>
@@ -128,4 +156,33 @@
 <div class="inspector"><div class="shortcuts"></div><div id="panel"></div></div>
 </div>
 </dialog>
+<aside class="guide" hidden><b></b><button aria-label="Previous stop">←</button><button>Next →</button><button aria-label="End tour">×</button></aside>
+<button class="helper" title="Explore the portfolio" data-open="menu" aria-label="Portfolio controls">✳</button>
+<dialog class="extra" id="menu"><h2>Explore.</h2><a class="linkedin" href="https://www.linkedin.com/in/avinash-suresh-babu/">LinkedIn ↗</a>
+<div class="menu-grid">
+<button data-open="assistant">Ask Avinash ↗</button><button data-open="desk">Digital desk ↗</button>
+<button data-open="map">Kerala map ↗</button><button data-open="resume">Résumé ↗</button>
+<button data-open="message">Hire me ↗</button><button id="guided">5-minute tour ↗</button>
+<button class="language">മലയാളം</button><button id="sound" aria-pressed="false">Sound off</button>
+<button id="fluid" aria-pressed="false">Fluid cursor off</button><button data-open="room">Unlock lab ↗</button></div>
+<p>Shortcuts &nbsp; Alt + K · Menu &nbsp; / &nbsp; Alt + A · Ask &nbsp; / &nbsp; Alt + D · Dev mode</p></dialog>
+<dialog class="extra" id="assistant"><h2>Ask Avinash.</h2><p>My portfolio guide matches questions to answers I’ve prepared. It runs in this browser.</p>
+<div id="answers" role="log"></div><div class="suggest"></div>
+<form><input aria-label="Question" required maxlength="280" placeholder="What did you build in college?"><button class="pill">Ask ↗</button></form></dialog>
+<dialog class="extra" id="resume"><h2>Résumé.</h2><a href="Avinash-Resume.pdf" download>Download PDF ↓</a> &nbsp; <a href="Avinash-Resume.pdf" target="_blank">Open full screen ↗</a><iframe title="Résumé viewer" data-src="Avinash-Resume.pdf"></iframe></dialog>
+<dialog class="extra" id="map"><h2>Kerala.</h2><p>Thrissur district · Select a stop on this illustrated map.</p>
+<div class="map-grid"><svg viewBox="0 0 260 400" aria-hidden="true">
+<path fill="#194f40" d="M10 9L38 15 52 29 53 50 86 77 105 73 123 96 121 122 152 146 177 148 179 174 156 186 186 194 201 213 193 245 223 260 213 294 226 307 214 337 227 355 216 396 185 367 158 321 144 276 126 230 111 185 90 148 67 118 41 81Z"/>
+<path stroke="#ffcb87" stroke-width="2" fill="none" stroke-dasharray="5 4" d="M26 30Q161 187 150 212T211 376"/>
+<circle cx="148" cy="192" r="9" fill="#ff612e" stroke="white" stroke-width="4"/>
+<path d="M148 192L204 161H253" stroke="#ff612e" fill="none"/><text x="196" y="154" font-size="15">Thrissur</text></svg>
+<div><button>Panjal</button><button>Chelakkara</button><button>Thiruvilwamala</button><p aria-live="polite"></p><a target="_blank" rel="noopener">Open in Maps ↗</a></div></div></dialog>
+<dialog class="extra" id="desk"><h2>My desk.</h2><p>Pick an object to open a project.</p>
+<div class="desktop"><button class="monitor" data-project="0">AI PMS<br>↗</button><button class="ticket-stub" data-project="1">BUS TICKET<br>THRISSUR</button><button class="record" data-project="2">iMusic</button><button class="book" data-project="3">Review<br>notes</button><button class="sticker" title="Unlock the lab" data-open="room">✳</button></div></dialog>
+<dialog class="extra" id="room"><h2>After hours.</h2><p>Unlock the lab with the four-digit year on my developer badge.</p><form><input aria-label="Graduation year" inputmode="numeric" maxlength="4" placeholder="YYYY" required><button class="pill">Unlock</button></form><output></output>
+<section hidden><p>Throw the tools around. Press gravity to change the direction.</p><div class="arena"></div><button class="pill">Reverse gravity</button></section></dialog>
+<dialog class="extra" id="play"><h2></h2><div class="device-switch"><button>Desktop</button><button>Phone</button><a target="_blank" rel="noopener">Open site ↗</a></div><div class="device"></div><h3>Development timeline</h3><ol></ol></dialog>
+<dialog class="extra" id="message"><h2>Get in touch.</h2>
+<form><label>Name<input name="name" autocomplete="name" maxlength="80" required></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label><label>Project or role<textarea name="message" required rows="5" maxlength="2400"></textarea></label><input name="companyUrl" tabindex="-1" hidden autocomplete="off"><button class="pill">Open email draft ↗</button></form><output aria-live="polite"></output><a href="mailto:avinashpanjal5@gmail.com">avinashpanjal5@gmail.com</a></dialog>
+
 </body></html>
